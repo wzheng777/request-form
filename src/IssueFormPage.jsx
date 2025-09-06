@@ -1,0 +1,165 @@
+import React from 'react';
+import {
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Button,
+  Box,
+  FormHelperText,
+  Chip,
+  OutlinedInput,
+  TextField,
+  Typography,
+  IconButton,
+} from '@mui/material';
+
+import DeleteIcon from '@mui/icons-material/Delete';
+import { useForm, Controller, useFieldArray } from "react-hook-form";
+
+function IssueForm() {
+
+  const { handleSubmit, control, formState: { errors }  } = useForm({
+    defaultValues: {
+      firstName: '',
+      email: '',
+      issueType: 'bugReport',
+      personName: [],
+      steps: [{ name: 'Step 1: Open the app' }, { name: 'Step 2: Click the button' }],
+    }
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'steps',
+    rules: { minLength: 1 } 
+  });
+
+  const onSubmit = (data) => {
+    console.log("Form submitted:", data);
+    alert(JSON.stringify(data, null, 2));
+  };
+
+  const typeOptions = [
+    { label: 'Bug Report', value: 'bugReport' },
+    { label: 'Feature Request', value: 'feature request' },
+    { label: 'General Inquiry', value: 'generalInquiry' },
+  ];
+
+  const tags = ["UI", "Backend", "Performance"];
+
+  return (
+    // This Box is the main container that centers everything
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '100vh',
+        padding: 2, // Adds some space around the content
+      }}
+    >
+      <Typography variant="h4" component="h1" gutterBottom>
+        Submit a New Issue
+      </Typography>
+      <form onSubmit={handleSubmit(onSubmit)} >
+        <Box display="flex" flexDirection="column" gap={3} width="450px">
+
+          {/* Form Fields */}
+          <Controller
+            name="firstName"
+            control={control}
+            render={({ field }) => <TextField label="First Name" variant="outlined" {...field} />}
+          />
+          <Controller
+            name="email"
+            control={control}
+            render={({ field }) => <TextField label="Email Address" variant="outlined" {...field} />}
+          />
+          <Controller
+            name="issueType"
+            control={control}
+            rules={{ required: 'Issue Type is required' }}
+            render={({ field, fieldState: { error } }) => (
+              <FormControl fullWidth error={!!error}>
+                <InputLabel>Issue Type</InputLabel>
+                <Select label="Issue Type" {...field}>
+                  {typeOptions.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Select>
+                {error && <FormHelperText>{error.message}</FormHelperText>}
+              </FormControl>
+            )}
+          />
+          <Controller
+            name="personName"
+            control={control}
+            render={({ field }) => (
+              <FormControl fullWidth>
+                <InputLabel>Tags</InputLabel>
+                <Select
+                  label="Tags"
+                  multiple
+                  {...field}
+                  input={<OutlinedInput label="Tags" />}
+                  renderValue={(selected) => (
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                      {selected.map((value) => <Chip key={value} label={value} />)}
+                    </Box>
+                  )}
+                >
+                  {tags.map((tag) => <MenuItem key={tag} value={tag}>{tag}</MenuItem>)}
+                </Select>
+              </FormControl>
+            )}
+          />
+
+          {/* Steps Field Array Section */}
+          <Box>
+            <Typography variant="h6" gutterBottom>Steps to Reproduce:</Typography>
+            <Box display="flex" flexDirection="column" gap={2}>
+              {fields.map((field, index) => (
+                <Box key={field.id} display="flex" alignItems="center" gap={1}>
+                  <Controller
+                    name={`steps.${index}.name`}
+                    control={control}
+                    rules={{ required: 'Step description is required' }}
+                    render={({ field: controllerField, fieldState: { error } }) => (
+                      <TextField
+                        {...controllerField}
+                        label={`Step #${index + 1}`}
+                        variant="outlined"
+                        fullWidth
+                        error={!!error}
+                        helperText={error ? error.message : null}
+                      />
+                    )}
+                  />
+                  <IconButton onClick={() => remove(index)} color="error">
+                    <DeleteIcon />
+                  </IconButton>
+                </Box>
+              ))}
+            </Box>
+            <Button
+              type="button"
+              onClick={() => append({ name: '' })}
+              style={{ marginTop: '10px' }}
+            >
+              Add Step
+            </Button>
+          </Box>
+          <Button type="submit" variant="contained" color="primary" style={{ marginTop: '20px' }}>
+            Submit
+          </Button>
+        </Box>
+      </form>
+    </Box>
+  );
+}
+
+export default IssueForm;
