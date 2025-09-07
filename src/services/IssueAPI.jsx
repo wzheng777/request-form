@@ -5,7 +5,7 @@ export const issueApi = createApi({
   // The cache reducer expects to be added at `state.api` (already default - this is optional)
   reducerPath: 'issueApi',
   // All of our requests will have URLs starting with this
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://api.example.com/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:5001' }),
   // The "endpoints" represent operations and requests for this server
   endpoints: (builder) => ({
     // The `createIssue` endpoint is a "mutation" because it changes data on the server
