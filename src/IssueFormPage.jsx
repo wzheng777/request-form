@@ -16,24 +16,10 @@ import {
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useForm, Controller, useFieldArray } from "react-hook-form";
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 function IssueForm() {
-
-  const { handleSubmit, control, formState: { errors }  } = useForm({
-    defaultValues: {
-      firstName: '',
-      email: '',
-      issueType: 'bugReport',
-      personName: [],
-      steps: [{ name: 'Step 1: Open the app' }, { name: 'Step 2: Click the button' }],
-    }
-  });
-
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: 'steps',
-    rules: { minLength: 1 } 
-  });
 
   const onSubmit = (data) => {
     console.log("Form submitted:", data);
@@ -47,6 +33,36 @@ function IssueForm() {
   ];
 
   const tags = ["UI", "Backend", "Performance"];
+
+  // Define the Zod validation schema
+  const issueFormSchema = z.object({
+    firstName: z.string().min(1, 'First name is required'),
+    email: z.string().min(1, 'Email is required').email('Must be a valid email'),
+    issueType: z.enum(['bugReport', 'feature request', 'generalInquiry']),
+    tags: z.array(z.string()), // An array of strings, not required
+    steps: z.array(
+      z.object({
+        step: z.string().min(1, 'Step description cannot be empty'),
+      })
+    ).min(1, 'Please add at least one step.'), // Enforce at least one item in the array
+  });
+
+  const { handleSubmit, control, formState: { errors }  } = useForm({
+    resolver: zodResolver(issueFormSchema),
+    defaultValues: {
+      firstName: '',
+      email: '',
+      issueType: 'bugReport',
+      tags: [],
+      steps: [{ step: 'Step 1: Open the app' }, { step: 'Step 2: Click the button' }],
+    }
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'steps',
+    rules: { minLength: 1 } 
+  });
 
   return (
     // This Box is the main container that centers everything
@@ -70,12 +86,14 @@ function IssueForm() {
           <Controller
             name="firstName"
             control={control}
-            render={({ field }) => <TextField label="First Name" variant="outlined" {...field} />}
+            render={({ field }) => <TextField label="First Name" variant="outlined" {...field} 
+              error={!!errors.firstName} helperText={errors.firstName?.message}/>}
           />
           <Controller
             name="email"
             control={control}
-            render={({ field }) => <TextField label="Email Address" variant="outlined" {...field} />}
+            render={({ field }) => <TextField label="Email Address" variant="outlined" {...field} 
+             error={!!errors.email} helperText={errors.email?.message}/>}
           />
           <Controller
             name="issueType"
@@ -96,7 +114,7 @@ function IssueForm() {
             )}
           />
           <Controller
-            name="personName"
+            name="tags"
             control={control}
             render={({ field }) => (
               <FormControl fullWidth>
@@ -125,7 +143,7 @@ function IssueForm() {
               {fields.map((field, index) => (
                 <Box key={field.id} display="flex" alignItems="center" gap={1}>
                   <Controller
-                    name={`steps.${index}.name`}
+                    name={`steps.${index}.step`}
                     control={control}
                     rules={{ required: 'Step description is required' }}
                     render={({ field: controllerField, fieldState: { error } }) => (
@@ -147,11 +165,16 @@ function IssueForm() {
             </Box>
             <Button
               type="button"
-              onClick={() => append({ name: '' })}
+              onClick={() => append({ step: '' })}
               style={{ marginTop: '10px' }}
             >
               Add Step
             </Button>
+            {errors.steps && (
+              <Typography color="error" sx={{ mt: 1 }}>
+                {errors.steps.message}
+              </Typography>
+            )}
           </Box>
           <Button type="submit" variant="contained" color="primary" style={{ marginTop: '20px' }}>
             Submit
