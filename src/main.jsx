@@ -11,15 +11,6 @@ import IssueFormPage from './IssueFormPage';
 import ConfirmationPage from './ConfirmationPage';
 
 
-
-//import { configureStore } from '@reduxjs/toolkit';
-
-// // Changed from 'export default' to a named export 'const store'
-// export const store = configureStore({
-//   reducer: {
-//   },
-// });
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -44,4 +35,3 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </Provider>
   </StrictMode>
 );
-// REMOVE the extra '}' that was here
