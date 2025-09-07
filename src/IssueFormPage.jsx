@@ -10,6 +10,7 @@ import {
   Chip,
   OutlinedInput,
   TextField,
+  CircularProgress,
   Typography,
   IconButton,
 } from '@mui/material';
@@ -19,11 +20,19 @@ import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
+import { useCreateIssueMutation } from './services/IssueAPI';
+
 function IssueForm() {
 
-  const onSubmit = (data) => {
-    console.log("Form submitted:", data);
-    alert(JSON.stringify(data, null, 2));
+  const [createIssue, { isLoading }] = useCreateIssueMutation();
+
+  const onSubmit = async (data) => {
+    console.log("Form submitted, dispatching action:", data);
+    try {
+      await createIssue(data).unwrap();
+    } catch (err) {
+      console.error('Failed to create the issue:', err);
+    }
   };
 
   const typeOptions = [
@@ -176,8 +185,8 @@ function IssueForm() {
               </Typography>
             )}
           </Box>
-          <Button type="submit" variant="contained" color="primary" style={{ marginTop: '20px' }}>
-            Submit
+          <Button type="submit" variant="contained" color="primary" disabled={isLoading} style={{ marginTop: '20px' }}>
+            {isLoading ? <CircularProgress size={24} /> : 'Submit'}
           </Button>
         </Box>
       </form>
