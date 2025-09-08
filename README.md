@@ -18,24 +18,30 @@ This project demonstrates a modern React application for submitting issue report
 To run the application locally, first clone the repository and install the necessary dependencies.
 
 \# Navigate into your project directory  
+```bash
 cd request-form
+```bash
 
 \# Install dependencies  
+```bash
 npm install
+```bash
 
 ### **2\. Running the Application**
 
 Start the Vite development server. The application will be available at http://localhost:5173.
-
+``` bash
 npm run dev
-
+``` bash
 ## **Testing 🧪**
 
 ### **Unit & Component Tests**
 
 To run the full suite of unit tests for components and Redux logic, use the following command:
 
+``` bash
 npm test
+``` bash
 
 ### **Live Server Integration Testing**
 
@@ -45,8 +51,10 @@ This project includes a mock Python server to simulate a real backend, allowing 
 
 First, install the Python dependencies and run the server. It will start on http://localhost:5001.
 
+``` bash
 pip3 install Flask Flask-Cors  
 python3 testServer.py
+``` bash
 
 **b. Test Different Scenarios**
 
