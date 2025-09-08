@@ -1,7 +1,6 @@
-// src/App.jsx
 
 import { Outlet } from 'react-router-dom';
-import './App.css';
+
 
 function App() {
   return (
@@ -13,4 +12,3 @@ function App() {
 }
 
 export default App;
-// REMOVE the extra '}' that was here
