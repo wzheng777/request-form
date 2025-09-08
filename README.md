@@ -20,19 +20,19 @@ To run the application locally, first clone the repository and install the neces
 \# Navigate into your project directory  
 ```bash
 cd request-form
-```bash
+```
 
 \# Install dependencies  
 ```bash
 npm install
-```bash
+```
 
 ### **2\. Running the Application**
 
 Start the Vite development server. The application will be available at http://localhost:5173.
 ``` bash
 npm run dev
-``` bash
+``` 
 ## **Testing 🧪**
 
 ### **Unit & Component Tests**
@@ -41,7 +41,7 @@ To run the full suite of unit tests for components and Redux logic, use the foll
 
 ``` bash
 npm test
-``` bash
+``` 
 
 ### **Live Server Integration Testing**
 
@@ -54,7 +54,7 @@ First, install the Python dependencies and run the server. It will start on http
 ``` bash
 pip3 install Flask Flask-Cors  
 python3 testServer.py
-``` bash
+``` 
 
 **b. Test Different Scenarios**
 
